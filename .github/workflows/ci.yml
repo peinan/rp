@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install zsh, fzf and ghq (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zsh fzf
+          # Ubuntu does not package ghq.
+          curl -fsSL -o "$RUNNER_TEMP/ghq.zip" \
+            https://github.com/x-motemen/ghq/releases/download/v1.12.0/ghq_linux_amd64.zip
+          sudo unzip -j "$RUNNER_TEMP/ghq.zip" ghq_linux_amd64/ghq -d /usr/local/bin
+
+      - name: Install fzf and ghq (macOS)
+        if: runner.os == 'macOS'
+        run: brew install fzf ghq
+
+      - name: Run the tests
+        run: zsh -f tests/run.zsh

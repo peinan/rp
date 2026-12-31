@@ -2,6 +2,7 @@
 
 The three GIFs in the README are rendered with
 [VHS](https://github.com/charmbracelet/vhs) from the tapes in this directory.
+[The captioned video](#the-captioned-video) is built from the GIFs.
 
 | Clip | Shows | Where it appears |
 | --- | --- | --- |
@@ -50,3 +51,41 @@ And with no gh login in it, `^G` has nothing to list.
 Watch each GIF through once. Every repository in it should come from `repos`
 (plus `peinan/rp` and `peinan/playground`, which the session clip clones and
 creates), and no path should start with `/Users`.
+
+## The captioned video
+
+`rp-demo.mp4` is the three clips in a row, with the terminal as a window on a
+backdrop. Above the window is a sentence on what is going on, and in its bottom
+right corner the keys as they are pressed, the newest at the bottom. Both move
+as they change: a sentence fades up into the place of the one before it, a row
+of keys comes in from below and pushes the earlier ones up, and a key grows out
+of the end of its row. It is for announcements, where a post takes one video.
+The README does not use it.
+
+```sh
+zsh demo/video.zsh
+```
+
+It needs ffmpeg, ImageMagick and two fonts: SF Pro for the sentence, which
+comes with macOS, and the terminal's Kusunoki Mono for the keys. The script
+only reads the GIFs, so the video shows nothing they do not.
+
+The captions are two tables at the top of `video.zsh`, and their rows name
+frames of a clip. A sentence has the frame it comes up on. Keys have three: the
+frames the first and the last typed character show on, and the frame the key
+that sends them takes effect on. How long each change takes is set further
+down, also in frames (`goes`, `comes`, `slides` and `lands`); two sentences
+closer together than one takes to make way for the other stop the script.
+
+The frames in the tables are the GIFs' as they are now, and no two renders time
+alike. After rendering a clip again, list the frames where its picture changes
+and move its rows to match:
+
+```sh
+ffmpeg -i demo/session.gif -vf "select='gt(scene,0.0007)',showinfo" -f null - 2>&1 |
+    sed -n 's/.*pts_time:\([0-9.]*\).*/\1/p' | awk '{ printf "%d ", $1 * 25 + 0.5 }'
+```
+
+Typing is a run of frames a few apart, and the key is the next frame after the
+run. Then watch the video through: a row on the wrong frame shows as a key that
+comes up before or after the screen answers.

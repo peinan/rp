@@ -6,7 +6,7 @@ English ・ [日本語](README.ja.md) ・ [简体中文](README.zh-CN.md)
 
 **Jump, clone, create and open repositories without breaking your flow.**
 
-<!-- demo: a GIF of hub mode goes here (#7) -->
+<img src="demo/hub.gif" alt="Run rp, type nv and press Enter to jump to peinan/nvim; then rp dot goes straight to peinan/dotfiles">
 
 </div>
 
@@ -163,7 +163,7 @@ Bare `rp` lists your repositories and then asks what to do with the one you
 pick. `enter` does what bare `rp` has always done, so the common path is
 unchanged; the other keys reach the rest without a subcommand.
 
-<!-- demo: a GIF of hub mode — pick a repository, then ^O for the action list (#7) -->
+![Press Ctrl+O on peinan/zenn, type ed to reach "open in editor" and press Enter to open the repository in Neovim](demo/actions.gif)
 
 | Key | `RP_KEY_*` | Action |
 | --- | --- | --- |
@@ -205,7 +205,7 @@ the same thing on `cd`, `get` and `create`. They pick the multiplexer
 automatically: [herdr](https://herdr.dev) when `$HERDR_ENV` is set, otherwise
 tmux.
 
-<!-- demo: a GIF of `rp get -w user/repo` — clone straight into a new window / tab (#7) -->
+![rp cd -s, rp get -s peinan/rp and rp create -s peinan/playground each open their repository in a new tmux session](demo/session.gif)
 
 | Flag | tmux | herdr |
 | --- | --- | --- |

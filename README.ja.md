@@ -6,7 +6,7 @@
 
 **手を止めずに、リポジトリへ移動し、クローンし、作成し、開く。**
 
-<!-- demo: a GIF of hub mode goes here (#7) -->
+<img src="demo/hub.gif" alt="rp で nv と入力し、Enter で peinan/nvim に移動。続けて rp dot で peinan/dotfiles へ直接移動">
 
 </div>
 
@@ -162,7 +162,7 @@ rp remove                       # pick a repository and delete it (asks first)
 `enter` は引数なしの `rp` が従来やってきたことをそのまま行うので、いつもの経路は変わりません。
 ほかのキーは、サブコマンドを打たずに残りの操作へ届きます。
 
-<!-- demo: a GIF of hub mode — pick a repository, then ^O for the action list (#7) -->
+![peinan/zenn を選んで Ctrl+O でメニューを開き、ed と打って「open in editor」に絞り込み、Enter を押すと Neovim で開く](demo/actions.gif)
 
 | キー | `RP_KEY_*` | 動作 |
 | --- | --- | --- |
@@ -199,7 +199,7 @@ tmux なら「new session」と「new window」、herdr の中なら「new works
 マルチプレクサは自動で選びます。
 `$HERDR_ENV` が設定されていれば [herdr](https://herdr.dev)、そうでなければ tmux です。
 
-<!-- demo: a GIF of `rp get -w user/repo` — clone straight into a new window / tab (#7) -->
+![rp cd -s、rp get -s peinan/rp、rp create -s peinan/playground のそれぞれが、リポジトリを新しい tmux セッションで開く](demo/session.gif)
 
 | フラグ | tmux | herdr |
 | --- | --- | --- |

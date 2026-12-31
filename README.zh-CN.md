@@ -6,7 +6,7 @@
 
 **跳转、克隆、新建、打开仓库，不打断心流。**
 
-<!-- demo: a GIF of hub mode goes here (#7) -->
+<img src="demo/hub.gif" alt="运行 rp，输入 nv 筛选仓库，按 Enter 进入 peinan/nvim；接着用 rp dot 直接跳到 peinan/dotfiles">
 
 </div>
 
@@ -151,7 +151,7 @@ rp remove                       # pick a repository and delete it (asks first)
 
 不带参数的 `rp` 会列出你的仓库，然后询问要拿选中的那个做什么。`enter` 做的仍然是不带参数的 `rp` 一直以来做的事，所以常用路径没有变化；其余按键不用子命令也能到达别的操作。
 
-<!-- demo: a GIF of hub mode — pick a repository, then ^O for the action list (#7) -->
+![选中 peinan/zenn，按 Ctrl+O 打开菜单，输入 ed 筛选到“open in editor”，按 Enter 用 Neovim 打开](demo/actions.gif)
 
 | 按键 | `RP_KEY_*` | 动作 |
 | --- | --- | --- |
@@ -180,7 +180,7 @@ rp remove                       # pick a repository and delete it (asks first)
 
 `-s` 和 `-w` 表示的是目标位置，而不是操作的一部分，所以它们在 `cd`、`get` 和 `create` 上含义相同。它们会自动选择复用器：设置了 `$HERDR_ENV` 时用 [herdr](https://herdr.dev)，否则用 tmux。
 
-<!-- demo: a GIF of `rp get -w user/repo` — clone straight into a new window / tab (#7) -->
+![rp cd -s、rp get -s peinan/rp 和 rp create -s peinan/playground 各自在新的 tmux 会话中打开仓库](demo/session.gif)
 
 | 选项 | tmux | herdr |
 | --- | --- | --- |

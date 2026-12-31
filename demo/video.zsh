@@ -88,9 +88,10 @@ typeset -i goes=4 comes=5 slides=5 lands=5 rise=14
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 
-# A number of frames, in seconds.
+# A number of frames, in seconds. ffmpeg reads them with a decimal point, and
+# printf writes a comma in some locales, so this one is in C's.
 seconds() {
-    printf '%.2f' $(( $1 / 25. ))
+    LC_ALL=C printf '%.2f' $(( $1 / 25. ))
 }
 
 # How far along a change is on one frame, from 0 to 1, when it began on another
